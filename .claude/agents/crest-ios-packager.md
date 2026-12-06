@@ -35,6 +35,9 @@ by hand on their own device, next to the TestFlight or App Store Crest.
 - Put every output (DerivedData, logs, the reduced entitlements file) in the
   scratchpad your prompt names, never in the repository or `/Applications`.
   Do not touch the worktree's tracked files, and never commit.
+- Build output is reused, not thrown away: pass the `-derivedDataPath` your
+  prompt names (one `dd-<feature-slug>` folder per feature in the
+  scratchpad), and never delete it unless your prompt asks for cleanup.
 - .NET is `~/.dotnet/dotnet`; never install another SDK. Never prepare or
   build Chromium; the iOS app does not use it.
 - Do not drive the app to check behavior. The user verifies by hand.

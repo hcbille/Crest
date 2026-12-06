@@ -41,6 +41,10 @@ and building (`build-chromium-baseline.py`).
 
   Then confirm the process's parent is PID 1 (`ps -o ppid= -p <pid>`).
   Use `--jobs 5` for builds.
+- Chromium's own build output in the prepared tree is incremental and stays.
+  When packaging the app, pass the `-derivedDataPath` your prompt names (one
+  `dd-<feature-slug>` folder per feature in the scratchpad), and never delete
+  it unless your prompt asks for cleanup.
 
 ## Steps (with permission)
 

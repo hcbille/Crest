@@ -26,6 +26,9 @@ engine the release workflow already published.
 - Put every output (engine download, DerivedData, the packaged app, the
   user-data dir, logs) in the scratchpad directory your prompt names, never in
   `/Applications` or the repository. Do not touch the worktree's tracked files.
+- Build output is reused, not thrown away: pass the `-derivedDataPath` your
+  prompt names (one `dd-<feature-slug>` folder per feature in the
+  scratchpad), and never delete it unless your prompt asks for cleanup.
 - .NET is `~/.dotnet/dotnet`; never install another SDK.
 - Do not drive the browser to check behavior. The user verifies by hand.
 
