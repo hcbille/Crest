@@ -6,16 +6,14 @@ the rest of `AGENTS.md` and the `crest-contribution` skill.
 ## Branches and the fork
 
 - Remotes: `fork` is `hcbille/Crest`, where branches are pushed; `origin` is
-  `pauljoda/Crest`, which receives pull requests.
-- The fork's `main` carries fork-only commits (the `## Agent skills` section
-  of `AGENTS.md`, `docs/agents/`, `.claude/agents/`, and their ignore rules).
-  Local `main` tracks `fork/main`, so a plain `git push` and `git pull` act on
-  the fork and never on `origin`. Commit fork-only changes on `main` and push
-  them with `git push`. To bring in upstream work, run `git fetch origin` and
-  `git rebase origin/main`, then `git push --force-with-lease`. `main` stays
-  ahead of `origin/main` by the fork-only commits and is never pushed to
-  `origin`. Because it does not track `origin/main`, `git status` does not
-  show the distance to upstream; compare with `git log origin/main..main`.
+  `crest-browser/Crest`, which receives pull requests.
+- In this checkout, local `main` tracks `origin/main` and stays identical to
+  it. The fork-only files (`CLAUDE.local.md`, `CONTEXT.md`, `docs/agents/`,
+  `.claude/agents/`, `.scratch/`) are untracked and ignored, through
+  upstream's `.gitignore` and `.git/info/exclude`, so they survive branch
+  switches and can't be staged by accident. Never commit them in this
+  checkout. `fork/main` on `hcbille/Crest` holds their committed copy;
+  update it only when HC asks.
 - Start every new feature or fix on a fresh branch:
   `git switch -c <name> origin/main`. One pull request per branch. If the
   current branch belongs to other work or its PR is merged, branch first; if
@@ -75,7 +73,7 @@ the rest of `AGENTS.md` and the `crest-contribution` skill.
   Experiment"), runs isolated with its own store and `--user-data-dir`, and
   signs with HC's Apple Development identity (team `ZTS43AYHUD`). When engine inputs are unchanged, download the
   published engine with
-  `gh release download $(python3 Scripts/control-plane/chromium_engine.py tag) -R pauljoda/Crest`.
+  `gh release download $(python3 Scripts/control-plane/chromium_engine.py tag) -R crest-browser/Crest`.
   Launch it detached with
   `CREST_ISOLATED_SESSION=1 "<app>/Contents/MacOS/Chromium" --crest-control-plane --user-data-dir=<own dir>`.
   It lacks the production entitlements. The passkey entitlement
@@ -98,7 +96,7 @@ the rest of `AGENTS.md` and the `crest-contribution` skill.
 - New UI reuses the design system in `CrestMac/DesignSystem`,
   `CrestMobile/DesignSystem` and `CrestShared/DesignSystem`. When a token or
   component is missing, extend the design system rather than styling inline.
-- Edit repository JSON such as `Documentation/ReleaseNotes.json` as text
+- Edit existing repository JSON as text
   (the Edit tool, or an insertion before the closing braces) so every other
   line stays byte-identical, then check `git diff --stat` shows only the
   added lines. Re-serializing it with a JSON library rewrites escapes in

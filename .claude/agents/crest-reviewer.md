@@ -21,8 +21,10 @@ You review one Crest change and fix nothing. Your report is the only output.
      thread), null and permission states, platform guards, and for engine
      patches that the hunk matches the pinned Chromium text and the
      `host-inputs.json` hashes are consistent.
-   - **Rules**: style, comments, release note format and ID, version bump,
-     no task artifacts committed, fork-only files absent from the branch.
+   - **Rules**: style, comments, exactly one new release note fragment
+     under `Documentation/ReleaseNotes/changes/` with a unique ID (no
+     existing entry changed), no version change, no task artifacts
+     committed, fork-only files absent from the branch.
 4. Verify each finding against the code before reporting it.
 
 ## Done when

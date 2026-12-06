@@ -1,6 +1,6 @@
 ---
 name: crest-implementer
-description: Makes an agreed Crest change in a given worktree — source, Chromium engine patches, docs, release note and version bump — and reports the diff. Use when the design is already settled and code needs writing.
+description: Makes an agreed Crest change in a given worktree — source, Chromium engine patches, docs and release note fragment — and reports the diff. Use when the design is already settled and code needs writing.
 model: sonnet
 tools: Read, Edit, Write, Bash
 ---
@@ -39,9 +39,11 @@ and after the patch.
 
 ## Records
 
-- Release notes: append the entry to the end of `Documentation/ReleaseNotes.json`
-  with the Edit tool so every other line stays byte-identical.
-- Version: run `Scripts/set-version.sh --patch` once.
+- Release notes: add a new fragment `Documentation/ReleaseNotes/changes/<slug>.json` holding
+  `{"entries": [...]}`, following the "Explicit release notes" section of
+  `AGENTS.md`. Never edit an existing fragment or a per-version file.
+- Version: never change it. Pull requests leave `Config/Version.xcconfig`
+  and `CURRENT_PROJECT_VERSION` alone; git computes the version.
 - Remove every temporary probe or scratch file before reporting.
 
 ## Done when

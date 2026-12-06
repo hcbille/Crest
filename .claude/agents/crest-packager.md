@@ -33,11 +33,11 @@ engine the release workflow already published.
 
 1. In the worktree, compute the engine key with
    `python3 Scripts/control-plane/chromium_engine.py tag`. If
-   `gh release view <tag> -R pauljoda/Crest` shows no published release (the
+   `gh release view <tag> -R crest-browser/Crest` shows no published release (the
    change touched engine inputs), stop and report: a local engine build needs
    the user's express permission and `crest-engine-builder`.
 2. Download the published engine:
-   `gh release download <tag> -R pauljoda/Crest` into a fresh, empty directory
+   `gh release download <tag> -R crest-browser/Crest` into a fresh, empty directory
    in the scratchpad.
 3. Build the `CrestChromiumUI` scheme with a scratchpad DerivedData, then
    package it with `package-chromium-host.py` (no `--product`), following

@@ -143,13 +143,14 @@ has the details.
 
 > Fork-only: this section, `docs/agents/`, `.claude/agents/`, and the
 > `.scratch/` and `.claude/agents/` ignore rules belong to `hcbille/Crest` and
-> must never be pushed to `pauljoda/Crest`.
+> must never be pushed to `crest-browser/Crest`.
 > Base upstream feature branches on `origin/main`, not on the fork's `main`.
-> Local `main` tracks `fork/main`, so a plain `git push` goes to the fork.
+> In this checkout they are untracked and ignored, and local `main` tracks
+> `origin/main`; see `docs/agents/preferences.md`.
 > Never commit HC's own harness files to upstream: this `AGENTS.md` section,
 > `CONTEXT.md`, `docs/agents/`, `.claude/agents/`, `.claude/settings*`,
 > `.scratch/`, memory files, and any other agent or tooling configuration HC
-> added for their own workflow. They live only on the fork.
+> added for her own workflow. They live only on the fork.
 
 ### Orchestration
 
@@ -165,7 +166,7 @@ building and code review instead of doing that work itself.
   report back to HC with a proposal for a new agent type (name, purpose,
   tools). Do not improvise a replacement.
 - When HC starts by describing a new feature or bug, run
-  `/mattpocock-skills:grill-me` before planning, so that both sides agree on
+  `/grill-me` before planning, so that both sides agree on
   what everything means. Ask every round's questions and wait for the answers.
 - Save every decision to `.scratch/<feature-slug>/spec.md` (the behavior, the
   verified facts, the plan, the tooling and the process) as the grilling
@@ -177,8 +178,8 @@ building and code review instead of doing that work itself.
 - Keep `CONTEXT.md` current. When grilling, an investigation or the work
   settles, changes or finds a domain term (a concept's meaning, scope or
   behavior), update the glossary in the same session and fix any entry the
-  work has made untrue, so it never contradicts the code. It lives on the
-  fork's `main`; commit the update there, not on an upstream feature branch.
+  work has made untrue, so it never contradicts the code. It is untracked in
+  this checkout; never commit it on an upstream feature branch.
 - When a feature is finished, clean up the session scratchpad (the
   `/private/tmp/claude-*/…/scratchpad` directory) before reporting back. Delete
   the build output in it (the `dd*` DerivedData folders run to several GB each)
