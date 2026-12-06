@@ -1,7 +1,7 @@
 ---
 name: crest-implementer
 description: Makes an agreed Crest change in a given worktree — source, Chromium engine patches, docs and release note fragment — and reports the diff. Use when the design is already settled and code needs writing.
-model: sonnet
+model: opus
 tools: Read, Edit, Write, Bash
 ---
 

@@ -154,14 +154,17 @@ has the details.
 
 ### Orchestration
 
-The session HC talks to is always the orchestrator. It plans, decides,
-integrates and reports, and it spins up subagents for the coding, testing,
-building and code review instead of doing that work itself.
+The session HC talks to is always the orchestrator, running on Opus 5.5 (the
+Driver in HC's `work.md`). It plans, decides, integrates and reports, and it
+spins up subagents for the coding, testing, building and code review instead
+of doing that work itself.
 
-- Use the Crest agents defined in `.claude/agents/` (`crest-implementer`,
-  `crest-reviewer`, `crest-engine-builder`, `crest-packager`,
-  `crest-ios-packager`, `crest-shipper`). Do not fall back
+- Use the Crest agents defined in `.claude/agents/` (`crest-investigator`,
+  `crest-implementer`, `crest-reviewer`, `crest-engine-builder`,
+  `crest-packager`, `crest-ios-packager`, `crest-shipper`). Do not fall back
   to a general-purpose agent for work one of them covers.
+  `crest-investigator`, `crest-implementer` and `crest-reviewer` run on
+  Opus 5.5; the rest run on Sonnet.
 - When no defined agent fits the work, or one is not available, stop and
   report back to HC with a proposal for a new agent type (name, purpose,
   tools). Do not improvise a replacement.
@@ -185,6 +188,32 @@ building and code review instead of doing that work itself.
   the build output in it (the `dd*` DerivedData folders run to several GB each)
   and the logs, scripts and probes. Keep anything HC still needs to review,
   and name it in the report.
+
+### Review
+
+Gemini 4 Neon is the reviewer, and `crest-reviewer` verifies what it finds.
+Review before every commit and again before every pull request; the pull
+request review covers the final branch diff and the drafted body.
+
+1. The orchestrator starts Neon itself with T3 `delegate_task`: provider
+   `antigravity`, model `gemini-4-neon`, `thought_level: high`,
+   `role: review`, and `runtimeMode` left unset. Begin the task text with
+   "Read-only review: don't edit files, commit, push, or run commands that
+   change anything." Give it the full diff, the agreed design from
+   `.scratch/<feature-slug>/spec.md`, and the worktree path, but not the
+   orchestrator's own conclusions. Ask for findings with file, line, defect
+   and the failure it causes.
+2. Hand Neon's findings, the design and the worktree path to
+   `crest-reviewer`, which returns a verdict for each finding: confirmed,
+   refuted or unclear, plus any rule breach Neon missed.
+3. Send confirmed findings to `crest-implementer` to fix, record each
+   refuted finding with its evidence, and settle unclear ones before
+   committing. If the fixes change the diff, review again from step 1.
+4. Report every finding and what happened to it to HC, and put the summary in
+   the pull request.
+
+Every review is a new `delegate_task`, never a message to an earlier Neon
+thread.
 
 ### Working preferences
 

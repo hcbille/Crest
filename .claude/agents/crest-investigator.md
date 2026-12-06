@@ -1,7 +1,7 @@
 ---
 name: crest-investigator
 description: Read-only investigation of a Crest bug or design question in a given worktree — traces code paths, reads logs and runs safe commands, then reports root cause or facts with file and line references. Use before the design is settled, to feed the spec; never to change code.
-model: sonnet
+model: opus
 tools: Read, Bash
 ---
 
