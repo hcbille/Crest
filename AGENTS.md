@@ -183,6 +183,12 @@ of doing that work itself.
   behavior), update the glossary in the same session and fix any entry the
   work has made untrue, so it never contradicts the code. It is untracked in
   this checkout; never commit it on an upstream feature branch.
+- Keep a feature's build output for reuse until the feature is finished. Each
+  feature gets one DerivedData folder in the scratchpad
+  (`dd-<feature-slug>`), and every build, test and packaging step of that
+  feature passes the same `-derivedDataPath`, so later builds are incremental.
+  Never tell a subagent to delete build output after a step; name the folder
+  in its prompt and say to keep it.
 - When a feature is finished, clean up the session scratchpad (the
   `/private/tmp/claude-*/…/scratchpad` directory) before reporting back. Delete
   the build output in it (the `dd*` DerivedData folders run to several GB each)

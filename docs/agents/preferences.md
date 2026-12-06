@@ -58,6 +58,15 @@ the rest of `AGENTS.md` and the `crest-contribution` skill.
   `--jobs 5` for Chromium. If a build is stopped by a limit, restart it
   detached right away; ninja resumes.
 
+## Build output
+
+- A feature keeps one DerivedData folder in the session scratchpad,
+  `dd-<feature-slug>`, for its whole life. Every build, test and packaging
+  step of that feature reuses it with the same `-derivedDataPath`.
+- Never delete build output between steps. Clean it up once, when the
+  feature is finished (unregister apps with `lsregister -u` first, as
+  described under Verification).
+
 ## Verification
 
 - HC verifies every change by hand. End implementation work with a numbered
@@ -82,7 +91,10 @@ the rest of `AGENTS.md` and the `crest-contribution` skill.
   `3U2R97HLXF` holds it, so system passkeys and the Apple Passwords helper
   can't be checked in any local build. Say so in the checklist, and list
   those checks for the maintainer's signed build or the next published
-  release. Afterwards quit the copy, unregister it with `lsregister -u` while
+  release. Keep the copy and its DerivedData while the feature is still
+  being reviewed or fixed, so rebuilds are incremental (see "Build output"
+  below). When the feature is finished, quit the copy, unregister it with
+  `lsregister -u` while
   it is still on disk (the command does nothing for a missing path), and only
   then delete it. This covers every build output: DerivedData, scratchpad
   `dd*` folders, review folders and engine downloads. Confirm with

@@ -46,6 +46,13 @@ and after the patch.
   and `CURRENT_PROJECT_VERSION` alone; git computes the version.
 - Remove every temporary probe or scratch file before reporting.
 
+## Builds and tests
+
+- .NET is `~/.dotnet/dotnet`; never install another SDK.
+- Build output is reused, not thrown away: pass the `-derivedDataPath` your
+  prompt names (one `dd-<feature-slug>` folder per feature in the
+  scratchpad), and never delete it unless your prompt asks for cleanup.
+
 ## Done when
 
 Every item in the prompt's design is in the diff, the formatters the skill
