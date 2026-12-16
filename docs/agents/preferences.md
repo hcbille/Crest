@@ -34,12 +34,11 @@ the rest of `AGENTS.md` and the `crest-contribution` skill.
 ## Builds
 
 - .NET lives in `~/.dotnet` and is not on `PATH`. Use `~/.dotnet/dotnet` for
-  CrestCore builds and tests, `Scripts/control-plane/lint-dotnet.sh`, and the
-  contract generator
-  (`~/.dotnet/dotnet run --project CrestCore/tools/CrestCore.Generator`). Do
+  CrestCore builds and tests, `mise run lint:dotnet`, and the
+  contract generator (`mise run generate`). Do
   not install another SDK.
-- Prepare or build Chromium (`prepare-chromium.py`,
-  `build-chromium-baseline.py`) only when HC expressly allows it in the
+- Prepare or build Chromium (`mise run engine:prepare`,
+  `mise run engine:build`) only when HC expressly allows it in the
   current session. Otherwise do the read-only checks, say what a build would
   take (tree, preparation, disk), and ask. Earlier approval does not carry
   over.
@@ -48,7 +47,7 @@ the rest of `AGENTS.md` and the `crest-contribution` skill.
 
   ```sh
   (PATH="/Users/Shared/CrestChromium/tools/bin:/opt/homebrew/bin:$PATH" \
-    nohup caffeinate -i python3 Scripts/control-plane/build-chromium-baseline.py \
+    nohup caffeinate -i mise run engine:build \
     --source <src> --ninja /Users/Shared/CrestChromium/tools/bin/ninja \
     --jobs 5 --min-free-gib 10 > <log> 2>&1 < /dev/null &)
   ```
@@ -77,12 +76,12 @@ the rest of `AGENTS.md` and the `crest-contribution` skill.
 - Test builds use their own bundle ID (the rule is in `AGENTS.md`). Package
   the review copy: build the `CrestChromiumUI` scheme (not
   `CrestChromiumUIProduct`) and package it with
-  `Scripts/control-plane/package-chromium-host.py` without `--product`. It
+  `mise run package:chromium-host` without `--product`. It
   becomes `com.pauldavis.crest.control-plane.chromium` ("Crest Chromium
   Experiment"), runs isolated with its own store and `--user-data-dir`, and
   signs with HC's Apple Development identity (team `ZTS43AYHUD`). When engine inputs are unchanged, download the
   published engine with
-  `gh release download $(python3 Scripts/control-plane/chromium_engine.py tag) -R crest-browser/Crest`.
+  `gh release download $(mise run --quiet engine:key tag) -R crest-browser/Crest`.
   Launch it detached with
   `CREST_ISOLATED_SESSION=1 "<app>/Contents/MacOS/Chromium" --crest-control-plane --user-data-dir=<own dir>`.
   It lacks the production entitlements. The passkey entitlement
