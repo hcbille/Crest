@@ -107,6 +107,11 @@ the rest of `AGENTS.md` and the `crest-contribution` skill.
 - New UI reuses the design system in `CrestMac/DesignSystem`,
   `CrestMobile/DesignSystem` and `CrestShared/DesignSystem`. When a token or
   component is missing, extend the design system rather than styling inline.
+- A release-note entry for HC's own pull request credits her as other
+  contributors are credited: its `message` ends with
+  `Thanks to HC Bille (@hcbille).` "HC Bille" is her GitHub display name,
+  and credits use the contributor's display name and login. Don't shorten
+  it to "HC", which only one older entry (0.11.67) uses.
 - Edit existing repository JSON as text
   (the Edit tool, or an insertion before the closing braces) so every other
   line stays byte-identical, then check `git diff --stat` shows only the
