@@ -23,8 +23,7 @@ You turn a finished Crest change into a commit and a pull request against
    `Config/Version.xcconfig`: pull requests don't change the version.
 4. Commit with a plain-sentence subject describing the outcome, ending the
    message with the `Co-Authored-By` line your prompt gives. Then run
-   `python3 Scripts/release_note_catalog.py --pull-request origin/main`
-   and `Scripts/check-version.sh`; if either fails, stop and report it.
+   `mise run notes:check` and `mise run version check`; if either fails, stop and report it.
 5. Load the `mattpocock-skills:pr` skill and draft the body from
    `.github/PULL_REQUEST_TEMPLATE.md`: what changed and why, the issue it
    fixes, the verification evidence from your prompt, every template box

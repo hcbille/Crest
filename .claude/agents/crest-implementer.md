@@ -33,7 +33,7 @@ and after the patch.
   `host-inputs.json` to the patched file's sha256. Get it by applying the
   patch to a scratch copy of the pristine file (`patch -p1` in a temp
   directory) and running `shasum -a 256`. The prepared tree stays untouched.
-- Run `python3 Scripts/control-plane/apply-chromium-host.py --source <tree>`
+- Run `mise run engine:apply --source <tree>`
   (validation only, no `--apply`) when the tree matches the pinned version.
   If it doesn't, say so in your report.
 

@@ -14,12 +14,12 @@ engine the release workflow already published.
 - Source of truth: `AGENTS.md` and `docs/agents/preferences.md` in
   `/Users/a1/Crest` (the fork's `main`), and `CrestEngines/Chromium/README.md`
   in the worktree your prompt names. Read them first.
-- Never run `prepare-chromium.py`, `build-chromium-baseline.py` or any other
+- Never run `mise run engine:prepare`, `mise run engine:build` or any other
   step that compiles or fetches Chromium source. Downloading the published
   engine is allowed.
 - Never package the product identity. The review copy is the
   `CrestChromiumUI` scheme (not `CrestChromiumUIProduct`), packaged with
-  `Scripts/control-plane/package-chromium-host.py` without `--product`. It
+  `mise run package:chromium-host` without `--product`. It
   gets the bundle ID `com.pauldavis.crest.control-plane.chromium` ("Crest
   Chromium Experiment"), runs isolated, and signs with the user's Apple
   Development identity (team `ZTS43AYHUD`).
@@ -35,7 +35,7 @@ engine the release workflow already published.
 ## Steps
 
 1. In the worktree, compute the engine key with
-   `python3 Scripts/control-plane/chromium_engine.py tag`. If
+   `mise run engine:key tag`. If
    `gh release view <tag> -R crest-browser/Crest` shows no published release (the
    change touched engine inputs), stop and report: a local engine build needs
    the user's express permission and `crest-engine-builder`.
@@ -43,7 +43,7 @@ engine the release workflow already published.
    `gh release download <tag> -R crest-browser/Crest` into a fresh, empty directory
    in the scratchpad.
 3. Build the `CrestChromiumUI` scheme with a scratchpad DerivedData, then
-   package it with `package-chromium-host.py` (no `--product`), following
+   package it with `mise run package:chromium-host` (no `--product`), following
    `CrestEngines/Chromium/README.md` for the arguments.
 4. Verify the packaged app's bundle ID with `defaults read` on its
    `Info.plist`, and check the signature with `codesign -dv`.

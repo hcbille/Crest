@@ -14,10 +14,10 @@ user's express permission.
 Your prompt must state that the user expressly allowed a Chromium build in
 this session. Without that statement, do only read-only work and stop:
 check the prepared trees, the free disk, and whether
-`apply-chromium-host.py --source <tree>` validates, then report what a build
+`mise run engine:apply --source <tree>` validates, then report what a build
 would take: which tree, whether preparation is needed, and the space it
-needs. The permission covers both preparing a tree (`prepare-chromium.py`)
-and building (`build-chromium-baseline.py`).
+needs. The permission covers both preparing a tree (`mise run engine:prepare`)
+and building (`mise run engine:build`).
 
 ## Ground rules
 
@@ -35,7 +35,7 @@ and building (`build-chromium-baseline.py`).
 
   ```sh
   cd <worktree> && (PATH="/Users/Shared/CrestChromium/tools/bin:/opt/homebrew/bin:$PATH" \
-    nohup caffeinate -i python3 Scripts/control-plane/<script>.py <args> --jobs 5 \
+    nohup caffeinate -i mise run engine:<task> <args> --jobs 5 \
     > /Users/Shared/CrestChromium/<name>.log 2>&1 < /dev/null &)
   ```
 
@@ -48,14 +48,14 @@ and building (`build-chromium-baseline.py`).
 
 ## Steps (with permission)
 
-1. Find or prepare a tree at the pinned version (`prepare-chromium.py`).
+1. Find or prepare a tree at the pinned version (`mise run engine:prepare`).
 2. Validate, then install the host overlay:
-   `apply-chromium-host.py --source <tree>`, then again with `--apply`.
-3. Build the engine (`build-chromium-baseline.py`), detached.
+   `mise run engine:apply --source <tree>`, then again with `--apply`.
+3. Build the engine (`mise run engine:build`), detached.
 4. Once the build has finished, package the review copy with its own bundle
    ID, as `AGENTS.md` and `docs/agents/preferences.md` in `/Users/a1/Crest`
    (or the fork's `main`) describe: `CrestChromiumUI` scheme,
-   `package-chromium-host.py` without `--product`, output outside
+   `mise run package:chromium-host` without `--product`, output outside
    `/Applications` and the repository.
 
 Each run of yours does as many steps as can finish now. When a detached build
