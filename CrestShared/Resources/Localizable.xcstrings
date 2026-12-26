@@ -4568,7 +4568,14 @@
       }
     },
     "Crest does not save this session or use Crest Passwords. Each Private window keeps its own cookies and logins in memory until it closes." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يحفظ Crest هذه الجلسة ولا يستخدم كلمات مرور Crest. تحتفظ كل نافذة خاصة بملفات تعريف الارتباط وتسجيلات الدخول الخاصة بها في الذاكرة حتى إغلاقها."
+          }
+        }
+      }
     },
     "Crest does not save this session or use Crest Passwords. Website data stays in memory only." : {
       "localizations" : {

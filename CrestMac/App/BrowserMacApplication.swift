@@ -385,7 +385,8 @@ final class BrowserMacApplication {
             transientBrowsing: privateWindow.transientBrowsing,
             spaceSettingsPresentation: privateWindow.spaceSettingsPresentation,
             startupBehavior: .lastActiveTab,
-            shortcuts: shortcuts
+            shortcuts: shortcuts,
+            windowTitleSuffix: privateWindow.number > 1 ? privateWindow.title : nil
         )
         .modifier(BrowserChromeAppearancePersistence())
         .environment(softwareUpdates)

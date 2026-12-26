@@ -68,6 +68,7 @@ interface HelloPayload {
     readonly kind?: string;
     readonly quick?: string;
     readonly blank?: ShellBlankWindow;
+    readonly privateNumber?: number;
 }
 
 interface AddressesPayload {
@@ -306,6 +307,7 @@ export class ShellTransport implements CoreTransport, ShellHostReceiver {
             kind: ShellWindowKind.named(payload.kind),
             quick: payload.quick ?? null,
             blank: payload.blank ?? null,
+            privateNumber: payload.privateNumber ?? null,
         };
     }
 

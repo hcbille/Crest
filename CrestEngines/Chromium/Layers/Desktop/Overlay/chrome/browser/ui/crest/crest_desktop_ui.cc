@@ -1943,6 +1943,9 @@ CoreReply DesktopBridge::Answer(const std::string& op, const base::ListValue& ar
       hello.Set("launch", frame->launches());
       hello.Set("defersBrowser", frame->defers_browser());
       hello.Set("kind", WindowKindName(frame->kind()));
+      if (frame->kind() == WindowKind::kPrivate && frame->private_number() > 0) {
+        hello.Set("privateNumber", frame->private_number());
+      }
       if (frame->kind() == WindowKind::kQuick) hello.Set("quick", frame->quick_request());
       if (frame->kind() == WindowKind::kBlank) {
         hello.Set("blank", base::DictValue()

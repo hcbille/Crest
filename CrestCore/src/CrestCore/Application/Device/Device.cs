@@ -278,6 +278,17 @@ internal sealed partial class Device {
         if (owner is not null) FollowOwner(owner);
     }
 
+    /// The Space names currently in use across every open private workspace on
+    /// this device, so Spaces added in separate private windows stay distinct.
+    internal IReadOnlySet<string> PrivateSpaceNames() {
+        List<NativeSessionAuthority> active;
+        lock (gate) active = [.. workspaces.Values.Where(workspace => workspace.Kind.IsPrivate)];
+        return active
+            .SelectMany(workspace => workspace.Current.Spaces)
+            .Select(space => space.Settings.Name)
+            .ToHashSet(StringComparer.Ordinal);
+    }
+
     /// Each workspace that borrows a Space from `owner` follows what `owner`
     /// accepted: its Space takes the owner's settings, published as its own
     /// change, and a workspace whose owner no longer lends its Space closes.

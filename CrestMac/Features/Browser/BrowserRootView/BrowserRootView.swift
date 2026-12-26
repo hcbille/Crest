@@ -4,6 +4,7 @@ struct BrowserRootView: View {
     private let transientBrowsing: BrowserTransientBrowsingCoordinator
     private let spaceSettingsPresentation: BrowserSpaceSettingsPresentationState
     private let shortcuts: BrowserShortcutStore?
+    private let windowTitleSuffix: String?
     private let persistSidebarWidth: @MainActor (Double) -> Void
 
     @State private var model: BrowserRootModel
@@ -21,6 +22,7 @@ struct BrowserRootView: View {
         spaceSettingsPresentation: BrowserSpaceSettingsPresentationState,
         startupBehavior: StartupBehavior = .showStartPage,
         shortcuts: BrowserShortcutStore? = nil,
+        windowTitleSuffix: String? = nil,
         initialSidebarWidth: Double? = nil,
         persistSidebarWidth: @escaping @MainActor (Double) -> Void =
             BrowserRootSidebarWidthPersistence.write
@@ -28,6 +30,7 @@ struct BrowserRootView: View {
         self.transientBrowsing = transientBrowsing
         self.spaceSettingsPresentation = spaceSettingsPresentation
         self.shortcuts = shortcuts
+        self.windowTitleSuffix = windowTitleSuffix
         self.persistSidebarWidth = persistSidebarWidth
         let fallbackWidth =
             initialSidebarWidth.map { CGFloat($0) }
@@ -75,7 +78,7 @@ struct BrowserRootView: View {
         .modifier(BrowserExtensionSidePanelRegistration(host: model.extensionSidePanel, pages: model.pages))
         .modifier(BrowserPopupWindowPresentation(pages: model.pages))
         .modifier(BrowserRootLiftEscape(model: model))
-        .modifier(BrowserRootWindowTitle(model: model))
+        .modifier(BrowserRootWindowTitle(model: model, suffix: windowTitleSuffix))
         .modifier(BrowserRootWindowCommands(model: model, shortcuts: shortcuts))
     }
 }
@@ -105,13 +108,20 @@ private struct BrowserRootWindowCommands: ViewModifier {
 /// window had it when SwiftUI took the window over, so it is told here too.
 private struct BrowserRootWindowTitle: ViewModifier {
     let model: BrowserRootModel
+    let suffix: String?
     @Environment(\.browserRootStylesWindow) private var stylesWindow
+
+    private var resolvedTitle: String {
+        let base = model.windowTitle
+        guard let suffix else { return base }
+        return base == ProductIdentity.name ? suffix : "\(base) — \(suffix)"
+    }
 
     @ViewBuilder
     func body(content: Content) -> some View {
         if stylesWindow {
             content
-                .navigationTitle(Text(verbatim: model.windowTitle))
+                .navigationTitle(Text(verbatim: resolvedTitle))
                 .toolbar(removing: .title)
         } else {
             content

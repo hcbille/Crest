@@ -105,6 +105,8 @@ export interface ShellHello {
     /** What a Quick Window shows, as the window that opened it described it (`openQuickWindow`), or null. */
     readonly quick: string | null;
     readonly blank: ShellBlankWindow | null;
+    /** The window number assigned to a Private Browsing frame by the shell, or null. */
+    readonly privateNumber: number | null;
 }
 
 /**
