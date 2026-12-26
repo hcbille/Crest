@@ -12,9 +12,20 @@ final class BrowserTransientBrowsingCoordinator {
 
     private var peeks: [PeekPresentation] {
         get { observed(\.peeksStorage, as: \.peeks) }
-        set { publish(newValue, into: \.peeksStorage, as: \.peeks) }
+        set {
+            publish(newValue, into: \.peeksStorage, as: \.peeks)
+            openPeekTabs = Self.openPeekTabs(in: peeksStorage)
+        }
     }
     @ObservationIgnored private var peeksStorage = [PeekPresentation]()
+    /// Tabs that currently have a committed, non-closing Peek. Observed
+    /// separately from `peeks` so link-drag motion updates do not redraw
+    /// sidebar rows.
+    private var openPeekTabs: Set<BrowserTabRuntimeAssignment> {
+        get { observed(\.openPeekTabsStorage, as: \.openPeekTabs) }
+        set { publish(newValue, into: \.openPeekTabsStorage, as: \.openPeekTabs) }
+    }
+    @ObservationIgnored private var openPeekTabsStorage = Set<BrowserTabRuntimeAssignment>()
     var peekRequests: [BrowserPeekRequest] { peeks.map(\.request) }
     var peekRequest: BrowserPeekRequest? { peeks.last?.request }
     private(set) var quickWindowRequest: BrowserQuickWindowRequest?
@@ -96,12 +107,22 @@ final class BrowserTransientBrowsingCoordinator {
     /// Whether `tabID` in `assignment` has a committed Peek that is not closing
     /// back into its source link.
     func hasOpenPeek(for tabID: UUID, in assignment: BrowserSpaceRuntimeAssignment) -> Bool {
-        peeks.contains {
-            $0.phase == .committed
-                && $0.motion?.returnsToSource != true
-                && $0.request.sourceTabID == tabID
-                && $0.request.assignment == assignment
-        }
+        openPeekTabs.contains(
+            BrowserTabRuntimeAssignment(tabID: tabID, spaceID: assignment.spaceID, profileID: assignment.profileID))
+    }
+
+    private static func openPeekTabs(in peeks: [PeekPresentation]) -> Set<BrowserTabRuntimeAssignment> {
+        Set(
+            peeks.lazy
+                .filter { $0.phase == .committed && $0.motion?.returnsToSource != true }
+                .compactMap { peek in
+                    peek.request.sourceTabID.map { tabID in
+                        BrowserTabRuntimeAssignment(
+                            tabID: tabID,
+                            spaceID: peek.request.assignment.spaceID,
+                            profileID: peek.request.assignment.profileID)
+                    }
+                })
     }
 
     @discardableResult
