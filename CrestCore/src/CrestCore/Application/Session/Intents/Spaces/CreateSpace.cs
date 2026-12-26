@@ -14,8 +14,8 @@ public sealed record CreateSpace(Guid WorkspaceId, Guid WindowId, Guid SpaceId) 
         workspace.RequireOwnedSpaces();
         if (turn.Basis.Space(SpaceId) is not null) throw new Rejected(new SpaceAlreadyExists(SpaceId));
         if (turn.Basis.Spaces.Count >= SessionState.MaximumSpaces) throw new Rejected(new SpaceLimitReached(SessionState.MaximumSpaces));
-        var space = SpaceTemplate.For(workspace.Kind.IsPrivate)
-            .Make(SpaceId, turn.Ids.Next(), turn.Ids.Next, turn.Basis.Spaces.Count + 1, turn.Now);
+        var template = SpaceTemplate.For(workspace.Kind.IsPrivate);
+        var space = template.Make(SpaceId, turn.Ids.Next(), turn.Ids.Next, template.NextNumber(turn.Basis.Spaces), turn.Now);
         // A new Space is the one its window shows next, on its only tab.
         var followUp = new WindowFollowUp(workspace.IssuingWindow(WindowId)).ShowSpace(space.Id).ShowTab(space.Id, space.Tabs[0].Id);
         return new(turn.Basis with { Spaces = [.. turn.Basis.Spaces, space] }, SyncStaging.Creation, followUp);

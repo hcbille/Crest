@@ -51,12 +51,10 @@ final class BrowserMacPrivateWindow {
             openModifiedLink: { url, spaceID, selecting in
                 browser.openModifiedLink(url, in: spaceID, selecting: selecting)
             },
-            openPeek: { request in transientBrowsing.presentPeek(request) },
-            handleLinkDrag: { transientBrowsing.handleLinkDrag($0) },
+            transientBrowsing: transientBrowsing,
             splitLinkHost: browser.splitLinkHost,
             linkDestinationHost: BrowserLinkDestinationHost(browser: browser, spaceAccess: spaceAccess)
         )
-        browser.tabLinkProvider = pages
         browser.tabCopying = pages
         self.id = pages.windowID
         self.browser = browser

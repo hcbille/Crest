@@ -35,6 +35,9 @@ public sealed class PrivateWindowWorkspaceTests {
         app.Send(new OpenWindow(secondFrame, second.WorkspaceId, Saved: false, null, null, [], RestoresTabs: true));
         var secondSpace = Assert.Single(second.Session.Spaces);
         Assert.Equal("Private 2", secondSpace.Settings.Name);
+        var extraInSecond = Guid.NewGuid();
+        app.Send(new CreateSpace(second.WorkspaceId, secondFrame, extraInSecond));
+        Assert.Equal("Private 3", app.Workspace(second.WorkspaceId).Current.Space(extraInSecond)!.Settings.Name);
         Assert.NotEqual(first.WorkspaceId, second.WorkspaceId);
         Assert.NotEqual(firstSpace.ProfileId, secondSpace.ProfileId);
         Assert.NotNull(app.Device.Attached(first.WorkspaceId));
