@@ -123,6 +123,6 @@ On iPhone and iPad, **Appearance** has **Left-handed layout** under **Sidebar on
 - **Tab list buttons**: **Private Browsing**, **Library** and **Settings** sit at the left of the tab list's bar, and **New Tab** and the sidebar button at its right.
 - **Space picker**: Site Controls show the Space picker at the left and the site at the right.
 
-**Page bar** and **Address bar buttons** change only where the page's bar sits at the bottom of the screen: on iPhone held upright, and in narrow iPad windows.
+**Page bar** and **Address bar buttons** change only in compact layouts: on iPhone held upright, and in narrow iPad windows. They apply whether the bar sits at the top or bottom of the screen.
 
 Open **Customize** under the switch to keep any of these areas as it was. Turning **Left-handed layout** on or off turns all four areas on again. In a language read right to left these buttons already stand on the left, so the setting changes nothing there. **Reset All** turns it off, and it stays on this device.
