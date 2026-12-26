@@ -4,7 +4,7 @@
       "id": "multiple-private-browsing-windows",
       "category": "new",
       "platforms": ["mac", "windows", "linux"],
-      "message": "You can now open multiple Private Browsing windows at the same time, each with its own isolated cookies and logins that clear as soon as that window closes."
+      "message": "You can now open multiple Private Browsing windows at the same time, each with its own isolated cookies and logins that clear as soon as that window closes. Thanks to HC (@hcbille)."
     }
   ]
 }
