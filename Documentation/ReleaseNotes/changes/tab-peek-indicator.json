@@ -3,7 +3,7 @@
     {
       "id": "tab-peek-indicator",
       "category": "new",
-      "message": "Tabs with an open Peek show a badge in the sidebar, and clicking it brings that tab and its Peek into view."
+      "message": "Tabs with an open Peek show a badge in the sidebar, and clicking it brings that tab and its Peek into view. Thanks to HC (@hcbille)."
     }
   ]
 }
