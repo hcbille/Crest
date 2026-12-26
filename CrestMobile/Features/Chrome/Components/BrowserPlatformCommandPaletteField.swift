@@ -66,17 +66,8 @@ struct BrowserPlatformCommandPaletteField: UIViewRepresentable {
         model.applyCompletion = { [weak coordinator = coordinator] text, range in
             coordinator?.insert(text, replacementRange: range)
         }
-        model.replaceText = { [weak field] text in
-            guard let field else { return }
-            if field.isFirstResponder,
-                let fullRange = field.textRange(from: field.beginningOfDocument, to: field.endOfDocument)
-            {
-                field.selectedTextRange = fullRange
-                field.insertText(text)
-            } else {
-                field.text = text
-                field.sendActions(for: .editingChanged)
-            }
+        model.replaceText = { [weak coordinator] text in
+            coordinator?.replaceText(text)
         }
         return field
     }
@@ -106,11 +97,12 @@ struct BrowserPlatformCommandPaletteField: UIViewRepresentable {
         weak var field: CompletionField?
         weak var openingKeyboard: MobileOpeningKeyboard?
         var didRequestFocus = false
+        private var isReplacingText = false
 
         init(model: BrowserCommandPaletteModel) { self.model = model }
 
         @objc func editingChanged() {
-            guard let field, let range = field.selectedTextRange else { return }
+            guard !isReplacingText, let field, let range = field.selectedTextRange else { return }
             model.updateCompletionEditing(
                 text: field.text ?? "",
                 selection: NSRange(
@@ -161,6 +153,23 @@ struct BrowserPlatformCommandPaletteField: UIViewRepresentable {
         {
             guard string.isEmpty, range.length == 0, (textField.text ?? "").isEmpty else { return true }
             return !model.leaveScope()
+        }
+
+        func replaceText(_ text: String) {
+            guard let field else { return }
+            isReplacingText = true
+            defer {
+                isReplacingText = false
+                editingChanged()
+            }
+            if field.isFirstResponder,
+                let fullRange = field.textRange(from: field.beginningOfDocument, to: field.endOfDocument)
+            {
+                field.selectedTextRange = fullRange
+                field.insertText(text)
+            } else {
+                field.text = text
+            }
         }
 
         func insert(_ text: String, replacementRange: NSRange) {

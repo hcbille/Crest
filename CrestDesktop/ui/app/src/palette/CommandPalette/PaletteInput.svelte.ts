@@ -148,7 +148,9 @@ export class PaletteInput implements PaletteField {
             return true;
         }
         if (key === SpecialKey.rightArrow) {
-            return this.model.acceptCompletion() || this.model.fillSelectedAddress();
+            if (this.model.acceptCompletion()) return true;
+            if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return false;
+            return this.model.fillSelectedAddress();
         }
         if (key === SpecialKey.end) return this.model.acceptCompletion();
         if (key === SpecialKey.downArrow) {
